@@ -38,7 +38,7 @@ HMA_AS es un e-commerce de ropa construido con Django, PostgreSQL y Docker, apli
 
 | Página | Descripción |
 |---|---|
-| [Arquitectura](Arquitectura.md) | Patrón MVT, estructura de apps, diagrama de contenedores Docker |
+| [Arquitectura](https://github.com/Hever-Alfonso/HMA_AS/wiki/Arquitectura) | Patrón MVT, estructura de apps, diagrama de contenedores Docker |
 | [Diagrama de Clases](Diagrama-de-Clases.md) | Diagrama UML en Mermaid con todos los modelos, campos, métodos y relaciones |
 | [Funcionalidades](Funcionalidades.md) | Lista completa de funcionalidades del cliente y del administrador |
 | [Guía de Estilo](Guia-de-Estilo.md) | Convenciones de código, naming, imports, commits |
