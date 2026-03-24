@@ -38,19 +38,19 @@ HMA_AS es un e-commerce de ropa construido con Django, PostgreSQL y Docker, apli
 
 | Página | Descripción |
 |---|---|
-| [Arquitectura](https://github.com/Hever-Alfonso/HMA_AS/wiki/Arquitectura) | Patrón MVT, estructura de apps, diagrama de contenedores Docker |
+| [Arquitectura](Arquitectura) | Patrón MVT, estructura de apps, diagrama de contenedores Docker |
 | [Diagrama de Clases](Diagrama-de-Clases) | Diagrama UML en Mermaid con todos los modelos, campos, métodos y relaciones |
-| [Funcionalidades](Funcionalidades.md) | Lista completa de funcionalidades del cliente y del administrador |
-| [Guía de Estilo](Guia-de-Estilo.md) | Convenciones de código, naming, imports, commits |
-| [Ejecución](Ejecucion.md) | Guía paso a paso para correr el proyecto con Docker |
-| [Semana 1](Semana-1.md) | Planificación inicial y definición de arquitectura |
-| [Semana 2](Semana-2.md) | Configuración de Docker, BD y modelo de usuario |
-| [Semana 3](Semana-3.md) | Mixins, managers y modelos del catálogo |
-| [Semana 4](Semana-4.md) | Vistas del catálogo y templates base |
-| [Semana 5](Semana-5.md) | Carrito de compras (sesión + BD) |
-| [Semana 6](Semana-6.md) | Órdenes, checkout y servicio transaccional |
-| [Semana 7](Semana-7.md) | Internacionalización y panel de administración |
-| [Semana 8](Semana-8.md) | Pulido final, documentación y entrega |
+| [Funcionalidades](Funcionalidades) | Lista completa de funcionalidades del cliente y del administrador |
+| [Guía de Estilo](Guia-de-Estilo) | Convenciones de código, naming, imports, commits |
+| [Ejecución](Ejecucion) | Guía paso a paso para correr el proyecto con Docker |
+| [Semana 1](Semana-1) | Planificación inicial y definición de arquitectura |
+| [Semana 2](Semana-2) | Configuración de Docker, BD y modelo de usuario |
+| [Semana 3](Semana-3) | Mixins, managers y modelos del catálogo |
+| [Semana 4](Semana-4) | Vistas del catálogo y templates base |
+| [Semana 5](Semana-5) | Carrito de compras (sesión + BD) |
+| [Semana 6](Semana-6) | Órdenes, checkout y servicio transaccional |
+| [Semana 7](Semana-7) | Internacionalización y panel de administración |
+| [Semana 8](Semana-8) | Pulido final, documentación y entrega |
 
 ---
 
