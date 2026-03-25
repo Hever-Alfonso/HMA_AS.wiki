@@ -25,3 +25,4 @@ UNLABELED es una tienda de ropa en línea construida con Django, PostgreSQL y Do
 | [Reglas de Programación](Reglas-de-Programacion) | Reglas esenciales por categoría: rutas, modelos, vistas y templates |
 | [Funcionalidades Interesantes](Funcionalidades-Interesantes) | Las 4 funcionalidades más relevantes y dónde están implementadas |
 | [Pantallazos](Pantallazos) | Capturas de las 3 secciones más importantes de la aplicación |
+| [Weeklies](Weeklies) | Registro semanal del avance del proyecto |
