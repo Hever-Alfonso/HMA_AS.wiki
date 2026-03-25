@@ -68,3 +68,5 @@ La aplicación permite a los clientes explorar, buscar, filtrar y comparar prend
 ---
 
 ## 4. Diagrama de flujo
+<img width="794" height="4096" alt="Proceso de Compra del Cliente" src="https://github.com/user-attachments/assets/42764b99-4c84-49a1-b2c7-d9680590a553" />
+![Proceso de Compra del Cliente](https://github.com/user-attachments/assets/2332ea3c-2aa8-4452-8fc2-06c680b73cea)
