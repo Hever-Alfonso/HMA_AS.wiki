@@ -1,5 +1,3 @@
-# Reglas de Programación
-
 Reglas esenciales que todo integrante del equipo debe seguir al desarrollar en UNLABELED. Si un compañero realiza un push que no cumple alguna de estas reglas, debe ser remitido a esta página y a la [Guía de Estilo de Programación](Guia-de-Estilo-de-Programacion) antes de hacer merge.
 
 ---
