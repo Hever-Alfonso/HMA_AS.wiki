@@ -8,7 +8,7 @@ Esta página describe las 4 funcionalidades más destacadas del proyecto UNLABEL
 El usuario puede buscar productos por nombre o descripción usando una barra de búsqueda, y además filtrar los resultados por categoría, rango de precio y talla disponible. También puede ordenar los resultados por precio ascendente o descendente. Todos los filtros son combinables entre sí y se aplican al enviar el formulario.
 
 **Archivo:** `products/views.py`
-**Línea de inicio:** línea 12
+**Línea de inicio:** línea 15
 
 ```python
 # products/views.py — línea 12
@@ -18,7 +18,7 @@ def get_queryset(self):
     # Búsqueda por nombre o descripción
     query = self.request.GET.get('q')
     if query:
-        queryset = queryset.filter(           # línea 24
+        queryset = queryset.filter(           # línea 27
             Q(nombre__icontains=query) |
             Q(descripcion__icontains=query)
         )
@@ -27,14 +27,14 @@ def get_queryset(self):
     min_price = self.request.GET.get('min_price')
     max_price = self.request.GET.get('max_price')
     if min_price:
-        queryset = queryset.filter(precio__gte=min_price)   # línea 33
+        queryset = queryset.filter(precio__gte=min_price)   # línea 36
     if max_price:
-        queryset = queryset.filter(precio__lte=max_price)   # línea 35
+        queryset = queryset.filter(precio__lte=max_price)   # línea 38
 
     # Filtro por talla con stock disponible
     size_name = self.request.GET.get('size')
     if size_name:
-        queryset = queryset.filter(           # línea 40
+        queryset = queryset.filter(           # línea 43
             stock_por_talla__talla=size_name,
             stock_por_talla__cantidad__gt=0
         ).distinct()
@@ -42,9 +42,9 @@ def get_queryset(self):
     # Ordenamiento
     sort = self.request.GET.get('sort')
     if sort == 'price_asc':
-        queryset = queryset.order_by('precio')        # línea 48
+        queryset = queryset.order_by('precio')        # línea 51
     elif sort == 'price_desc':
-        queryset = queryset.order_by('-precio')       # línea 50
+        queryset = queryset.order_by('-precio')       # línea 53
 ```
 
 ---
