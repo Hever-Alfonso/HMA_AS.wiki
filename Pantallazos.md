@@ -13,6 +13,8 @@ La página principal muestra el catálogo completo de productos en un diseño li
 <img width="1365" height="678" alt="image" src="https://github.com/user-attachments/assets/a9383e18-6769-4f88-bf12-177063858ef5" />
 
 <img width="1365" height="673" alt="image" src="https://github.com/user-attachments/assets/b0c972ec-a712-4f78-8f3b-acfb08cecea9" />
+La página de detalle permite visualizar información completa del producto, seleccionar talla y cantidad, y agregarlo al carrito, complementándose con recomendaciones de productos similares.
+***
 
 
 # 3. Carrito o Checkout
