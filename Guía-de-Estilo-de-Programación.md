@@ -185,4 +185,3 @@ def disminuir(self, cantidad): ...
 
 1. Antes de hacer un commit, verificar que el código sigue las convenciones de nomenclatura y orden de imports descritas arriba.
 2. Si un compañero hace un push que no sigue estas convenciones, remitirlo a esta página antes de hacer merge.
-3. Para validación automática se recomienda configurar `flake8` en el editor apuntando a las reglas PEP 8.
