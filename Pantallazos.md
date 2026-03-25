@@ -1,4 +1,7 @@
 # 1. Página principal / catálogo de productos
+Vista principal de la tienda. Permite explorar todos los productos disponibles, filtrar por categoría desde el panel lateral y ordenar por precio, talla o novedad.
+***
+
 <img width="1348" height="643" alt="image" src="https://github.com/user-attachments/assets/2fad9494-12c0-433c-bba4-1379b540e220" />
 
 <img width="1339" height="676" alt="image" src="https://github.com/user-attachments/assets/c04b20fd-296e-48f9-9100-a63d8e8dc7b1" />
