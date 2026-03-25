@@ -1,5 +1,3 @@
-# Funcionalidades Interesantes
-
 Esta página describe las 4 funcionalidades más destacadas del proyecto UNLABELED desde la perspectiva del usuario, indicando en qué archivos están implementadas y desde qué línea exacta arranca cada una.
 
 ---
