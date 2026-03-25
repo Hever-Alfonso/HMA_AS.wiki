@@ -1,44 +1,115 @@
-Esta página describe las 4 funcionalidades más destacadas del proyecto UNLABELED, indicando en qué archivos están implementadas y desde qué línea exacta arranca cada una.
+# Funcionalidades Interesantes
+
+Esta página describe las 4 funcionalidades más destacadas del proyecto UNLABELED desde la perspectiva del usuario, indicando en qué archivos están implementadas y desde qué línea exacta arranca cada una.
 
 ---
 
-## 1. Checkout atómico con validación de stock y prevención de overselling
+## 1. Búsqueda y filtrado de productos
 
 **Descripción**
+El usuario puede buscar productos por nombre o descripción usando una barra de búsqueda, y además filtrar los resultados por categoría, rango de precio y talla disponible. También puede ordenar los resultados por precio ascendente o descendente. Todos los filtros son combinables entre sí y se aplican al enviar el formulario.
 
-Al confirmar una orden, el sistema bloquea los registros de stock a nivel de base de datos usando `select_for_update()` antes de descontarlos. Esto garantiza que si dos usuarios intentan comprar el mismo producto al mismo tiempo, ninguno pueda comprar más unidades de las disponibles. Si el stock es insuficiente para cualquier ítem del carrito, toda la operación se cancela sin dejar datos a medias gracias a `@transaction.atomic`.
-
-**Archivo:** `orders/services.py`
-**Línea de inicio:** línea 18
+**Archivo:** `products/views.py`
+**Línea de inicio:** línea 12
 
 ```python
-# orders/services.py — línea 18
-@staticmethod
-@transaction.atomic
-def crear_desde_carrito(usuario, request, datos_envio):
-    ...
-    stock = StockPorTalla.objects.select_for_update().get(  # línea 48
-        producto=producto_obj,
-        talla=talla
-    )
-    if not stock.esta_disponible(cantidad_req):             # línea 53
-        raise ValueError(...)
-    stock.disminuir(cantidad_req)                           # línea 59
+# products/views.py — línea 12
+def get_queryset(self):
+    queryset = Producto.objects.filter(activo=True)
+
+    # Búsqueda por nombre o descripción
+    query = self.request.GET.get('q')
+    if query:
+        queryset = queryset.filter(           # línea 24
+            Q(nombre__icontains=query) |
+            Q(descripcion__icontains=query)
+        )
+
+    # Filtro por precio
+    min_price = self.request.GET.get('min_price')
+    max_price = self.request.GET.get('max_price')
+    if min_price:
+        queryset = queryset.filter(precio__gte=min_price)   # línea 33
+    if max_price:
+        queryset = queryset.filter(precio__lte=max_price)   # línea 35
+
+    # Filtro por talla con stock disponible
+    size_name = self.request.GET.get('size')
+    if size_name:
+        queryset = queryset.filter(           # línea 40
+            stock_por_talla__talla=size_name,
+            stock_por_talla__cantidad__gt=0
+        ).distinct()
+
+    # Ordenamiento
+    sort = self.request.GET.get('sort')
+    if sort == 'price_asc':
+        queryset = queryset.order_by('precio')        # línea 48
+    elif sort == 'price_desc':
+        queryset = queryset.order_by('-precio')       # línea 50
 ```
 
 ---
 
-## 2. Carrito dual: sesión + base de datos
+## 2. Traducción de la interfaz en español e inglés
 
 **Descripción**
-
-El proyecto implementa dos representaciones del carrito que conviven. `Cart` (sesión) es la que se usa activamente durante la navegación — es rápida y no requiere base de datos. `Carrito` (BD) es la representación persistente vinculada al usuario. Cuando un usuario anónimo hace login con items en su carrito, estos se sincronizan automáticamente hacia la base de datos, preservando la intención de compra.
+El usuario puede cambiar el idioma de toda la interfaz entre español e inglés usando un selector desplegable en la barra de navegación. El cambio aplica inmediatamente a todos los textos de la aplicación — menús, botones, etiquetas y mensajes. La configuración del idioma se mantiene durante la sesión.
 
 **Archivos y líneas de inicio:**
 
-- Carrito de sesión → `cart/cart.py` — línea 5
-- Carrito persistente (modelo) → `cart/models.py` — línea 7
-- Sincronización anónimo → BD en el login → `accounts/views.py` — línea 23
+- Configuración de idiomas → `HMA_AS/settings.py` — línea 124
+- URL del selector de idioma → `HMA_AS/urls.py` — línea 24
+- Selector visible en el navbar → `core/templates/core/base.html` — línea 30
+
+```python
+# HMA_AS/settings.py — línea 124
+LANGUAGE_CODE = 'es'
+
+LANGUAGES = [
+    ('es', 'Español'),
+    ('en', 'English'),
+]
+
+LOCALE_PATHS = [ BASE_DIR / 'locale' ]
+
+USE_I18N = True
+```
+
+```python
+# HMA_AS/urls.py — línea 24
+path('i18n/', include('django.conf.urls.i18n')),
+```
+
+```html
+<!-- core/templates/core/base.html — línea 30 -->
+<form action="{% url 'set_language' %}" method="post">
+    {% csrf_token %}
+    <select name="language" onchange="this.form.submit()">
+        {% get_current_language as LANGUAGE_CODE %}
+        {% get_available_languages as LANGUAGES %}
+        {% get_language_info_list for LANGUAGES as languages %}
+        {% for language in languages %}
+            <option value="{{ language.code }}"
+                {% if language.code == LANGUAGE_CODE %}selected{% endif %}>
+                {{ language.code|upper }}
+            </option>
+        {% endfor %}
+    </select>
+</form>
+```
+
+---
+
+## 3. Carrito sin necesidad de cuenta
+
+**Descripción**
+El usuario puede agregar productos al carrito y navegar por la tienda sin estar registrado ni haber iniciado sesión. El carrito se mantiene activo durante toda la sesión anónima. Cuando el usuario decide hacer login para finalizar la compra, los items que tenía en el carrito como anónimo se conservan automáticamente y se sincronizan con su cuenta.
+
+**Archivos y líneas de inicio:**
+
+- Carrito de sesión (anónimo) → `cart/cart.py` — línea 5
+- Sincronización anónimo → cuenta al hacer login → `accounts/views.py` — línea 23
 
 ```python
 # cart/cart.py — línea 5
@@ -49,103 +120,58 @@ class Cart:
         self.session = request.session
         cart = self.session.get(self.SESSION_KEY)
         if not cart:
-            cart = self.session[self.SESSION_KEY] = {}
+            cart = self.session[self.SESSION_KEY] = {}   # línea 13
         self.cart = cart
 ```
 
 ```python
-# accounts/views.py — línea 23 (sincronización en login)
+# accounts/views.py — línea 23
 class CustomLoginView(LoginView):
     def form_valid(self, form):
         session_cart = Cart(self.request)
+
+        # Si venía comprando como anónimo, se preservan los items al hacer login
         if len(session_cart) > 0:
-            db_cart, _ = Carrito.objects.get_or_create(usuario=user, ...)
+            db_cart, _ = Carrito.objects.get_or_create(
+                usuario=user,
+                defaults={'estado': Carrito.EstadoCarrito.ACTIVO}
+            )
             for s_item in session_cart:
                 db_cart.agregar_item(s_item['producto'], s_item['talla'], s_item['cantidad'])
 ```
 
 ---
 
-## 3. Soft delete y activación/desactivación de productos
+## 4. Checkout con validación de stock en tiempo real
 
 **Descripción**
+Al confirmar una orden, el sistema valida en tiempo real que haya stock suficiente para cada producto y talla seleccionada. Si algún item no tiene las unidades disponibles, el usuario recibe un mensaje de error claro indicando qué producto se quedó sin stock y cuántas unidades quedan. Si todos los items tienen stock, la orden se confirma, el stock se descuenta y el carrito se vacía automáticamente.
 
-Los productos nunca se eliminan físicamente de la base de datos. En su lugar, se marcan como eliminados (`is_deleted=True`) mediante `SoftDeleteMixin`, lo que permite recuperarlos si es necesario. Adicionalmente, `ActivableMixin` permite activar o desactivar un producto sin eliminarlo, controlando su visibilidad en la tienda. El modelo expone tres managers distintos según el contexto de consulta: `objects` (excluye eliminados), `activos` (solo activos y no eliminados), y `all_objects` (todos sin filtro).
-
-**Archivos y líneas de inicio:**
-
-- Mixins abstractos → `core/models.py` — línea 1
-- Aplicación en Producto → `products/models.py` — línea 41
-- Managers → `core/managers.py` — línea 1
+**Archivo:** `orders/services.py`
+**Línea de inicio:** línea 18
 
 ```python
-# products/models.py — línea 41
-class Producto(TimestampMixin, SoftDeleteMixin, ActivableMixin, models.Model):
-    ...
-    objects     = SoftDeleteManager()   # excluye is_deleted=True
-    activos     = ActiveManager()       # solo activo=True
-    all_objects = models.Manager()      # sin filtros
-```
-
-```python
-# core/models.py — línea 13
-class SoftDeleteMixin(models.Model):
-    is_deleted = models.BooleanField(default=False)
-    deleted_at = models.DateTimeField(null=True, blank=True)
-
-    def delete(self, ...):
-        self.is_deleted = True
-        self.deleted_at = timezone.now()
-        self.save(update_fields=['is_deleted', 'deleted_at'])
-
-    def restore(self):
-        self.is_deleted = False
-        self.deleted_at = None
-        self.save(update_fields=['is_deleted', 'deleted_at'])
-```
-
----
-
-## 4. Stock gestionado por talla con restauración automática al cancelar
-
-**Descripción**
-
-El stock no se maneja a nivel de producto sino a nivel de producto + talla, mediante el modelo `StockPorTalla`. Cada combinación producto/talla tiene su propio contador de unidades disponibles. Cuando se confirma una orden, el stock de cada talla se descuenta atómicamente. Si la orden se cancela posteriormente, el stock de cada ítem se restaura automáticamente, también de forma atómica con `select_for_update()` para evitar condiciones de carrera.
-
-**Archivos y líneas de inicio:**
-
-- Modelo de stock → `products/models.py` — línea 110
-- Descuento al confirmar orden → `orders/services.py` — línea 48
-- Restauración al cancelar → `orders/services.py` — línea 85
-
-```python
-# products/models.py — línea 110
-class StockPorTalla(models.Model):
-    producto = models.ForeignKey(Producto, ...)
-    talla    = models.CharField(max_length=5, choices=Talla.choices)
-    cantidad = models.PositiveIntegerField(default=0)
-
-    def disminuir(self, cantidad):          # línea 139
-        if cantidad > self.cantidad:
-            raise ValueError(...)
-        self.cantidad -= cantidad
-        self.save(update_fields=['cantidad'])
-
-    def aumentar(self, cantidad):           # línea 135
-        self.cantidad += cantidad
-        self.save(update_fields=['cantidad'])
-```
-
-```python
-# orders/services.py — línea 85 (restauración al cancelar)
+# orders/services.py — línea 18
 @staticmethod
 @transaction.atomic
-def cancelar_orden(orden):
-    for item in orden.items.all():
+def crear_desde_carrito(usuario, request, datos_envio):
+
+    for cart_item in session_cart:                          # línea 43
         stock = StockPorTalla.objects.select_for_update().get(
-            producto=item.producto,
-            talla=item.talla
+            producto=producto_obj,
+            talla=talla
         )
-        stock.aumentar(item.cantidad)
-    orden.cancelar()
+
+        # Validación de stock — el usuario recibe este error si no hay suficiente
+        if not stock.esta_disponible(cantidad_req):         # línea 53
+            raise ValueError(
+                f"Stock insuficiente para {producto_obj.nombre} "
+                f"talla {talla}. (Quedan {stock.cantidad})"
+            )
+
+        stock.disminuir(cantidad_req)                       # línea 59
+
+    orden.calcular_total()
+    orden.marcar_como_pagada()
+    session_cart.clear()                                    # línea 74
 ```
