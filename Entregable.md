@@ -68,24 +68,3 @@ La aplicación permite a los clientes explorar, buscar, filtrar y comparar prend
 ---
 
 ## 4. Diagrama de Arquitectura
-```mermaid
-flowchart TD
-    Cliente["Navegador del Cliente\n(HTTP Request)"]
-
-    subgraph Servidor ["Servidor Django (Docker — unlabeled_web)"]
-        direction TB
-        V["VISTA (View)\nCBV: ListView, DetailView, View\nCheckoutView, CartAddView, PerfilView"]
-        M["MODELO (Model)\nProducto, Orden, Carrito\nUsuario, StockPorTalla"]
-        T["TEMPLATE (Template)\nHTML — extienden core/base.html\nproduct_list, checkout, cart_detail"]
-    end
-
-    DB[("Base de Datos\nPostgreSQL 15\n(unlabeled_db)")]
-
-    Cliente -->|"HTTP Request (GET/POST)"| V
-    V -->|"Consulta / Escribe"| M
-    M -->|"ORM (psycopg2)"| DB
-    DB -->|"Datos"| M
-    M -->|"Contexto"| V
-    V -->|"Renderiza"| T
-    T -->|"HTTP Response (HTML)"| Cliente
-```
