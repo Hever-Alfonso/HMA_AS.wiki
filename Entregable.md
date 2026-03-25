@@ -2,15 +2,18 @@
 
 **Logo fondo blanco**
 
-![Logo UNLABELED fondo blanco](link-a-tu-logo-blanco)
+<img width="539" height="213" alt="image" src="https://github.com/user-attachments/assets/a0b44f5d-a723-400c-91ae-806dca934a84" />
+
 
 **Logo fondo negro**
 
-![Logo UNLABELED fondo negro](link-a-tu-logo-negro)
+<img width="535" height="207" alt="image" src="https://github.com/user-attachments/assets/9171a950-fee8-48d5-9fdc-c331d08f85f2" />
+
 
 **Logo icono**
 
-![Icono UNLABELED](link-a-tu-icono)
+<img width="130" height="135" alt="image" src="https://github.com/user-attachments/assets/068e4933-053f-4694-8468-9aed1364f660" />
+
 
 ---
 
