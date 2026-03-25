@@ -73,6 +73,6 @@ La aplicación permite a los clientes explorar, buscar, filtrar y comparar prend
 ### Búsqueda y Filtrado de Productos
 <img width="909" height="1210" alt="Búsqueda y Filtrado de Productos" src="https://github.com/user-attachments/assets/dc6daef1-3f19-4d73-881e-f61977140f1f" /><br>
 ### Administración de Productos<br>
-<img width="2257" height="2731" alt="Administración de Productos" src="https://github.com/user-attachments/assets/f554a55e-8560-44e8-a183-6a95dfe83323" /><br>
+<img width="1693" height="1489" alt="Administración de Productos" src="https://github.com/user-attachments/assets/f554a55e-8560-44e8-a183-6a95dfe83323" /><br>
 ### Migración de Carrito Sesión → Usuario<br>
 <img width="620" height="2731" alt="Migración de Carrito Sesión → Usuario" src="https://github.com/user-attachments/assets/803c6728-bb66-46c4-bbb8-cb4dc6a6a71f" />
