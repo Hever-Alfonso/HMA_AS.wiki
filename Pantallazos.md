@@ -7,3 +7,12 @@
 ***
 
 # 2. Detalle de producto
+<img width="1365" height="678" alt="image" src="https://github.com/user-attachments/assets/a9383e18-6769-4f88-bf12-177063858ef5" />
+
+<img width="1365" height="673" alt="image" src="https://github.com/user-attachments/assets/b0c972ec-a712-4f78-8f3b-acfb08cecea9" />
+
+
+# Carrito o Checkout
+<img width="1365" height="675" alt="image" src="https://github.com/user-attachments/assets/747db4ec-1dbf-4bae-98bc-ece81dfb0bb1" />
+<img width="1363" height="676" alt="image" src="https://github.com/user-attachments/assets/2367c098-865b-4e89-9efc-19a6823527a5" />
+<img width="1364" height="677" alt="image" src="https://github.com/user-attachments/assets/357cccad-b996-4188-b263-7bd503c591bb" />
