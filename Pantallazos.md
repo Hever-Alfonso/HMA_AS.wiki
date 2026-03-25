@@ -21,6 +21,9 @@ La página de detalle permite visualizar información completa del producto, sel
 
 
 # 3. Carrito o Checkout
+El carrito permite gestionar los productos seleccionados y visualizar el total de la compra, mientras que el checkout recoge los datos de envío y confirma el pedido mediante un proceso de pago simulado.
+***
+
 <img width="1365" height="675" alt="image" src="https://github.com/user-attachments/assets/747db4ec-1dbf-4bae-98bc-ece81dfb0bb1" />
 <img width="1363" height="676" alt="image" src="https://github.com/user-attachments/assets/2367c098-865b-4e89-9efc-19a6823527a5" />
 <img width="1364" height="677" alt="image" src="https://github.com/user-attachments/assets/357cccad-b996-4188-b263-7bd503c591bb" />
