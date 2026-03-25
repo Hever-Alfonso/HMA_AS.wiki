@@ -67,7 +67,12 @@ La aplicación permite a los clientes explorar, buscar, filtrar y comparar prend
 
 ---
 
-## 4. Diagrama de flujo
-<img width="794" height="4096" alt="Proceso de Compra del Cliente" src="https://github.com/user-attachments/assets/42764b99-4c84-49a1-b2c7-d9680590a553" />
-
-![Proceso de Compra del Cliente](https://github.com/user-attachments/assets/2332ea3c-2aa8-4452-8fc2-06c680b73cea)
+## 4. Diagramas de flujo
+### Proceso de Compra del Cliente<br>
+<img width="529" height="2731" alt="Proceso de Compra del Cliente" src="https://github.com/user-attachments/assets/d8dda39f-caef-4690-9ca7-1ea338026a61" /><br>
+### Búsqueda y Filtrado de Productos
+<img width="909" height="1210" alt="Búsqueda y Filtrado de Productos" src="https://github.com/user-attachments/assets/dc6daef1-3f19-4d73-881e-f61977140f1f" /><br>
+### Administración de Productos<br>
+<img width="2257" height="2731" alt="Administración de Productos" src="https://github.com/user-attachments/assets/f554a55e-8560-44e8-a183-6a95dfe83323" /><br>
+### Migración de Carrito Sesión → Usuario<br>
+<img width="620" height="2731" alt="Migración de Carrito Sesión → Usuario" src="https://github.com/user-attachments/assets/803c6728-bb66-46c4-bbb8-cb4dc6a6a71f" />
