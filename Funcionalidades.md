@@ -111,6 +111,7 @@ class SoftDeleteMixin(models.Model):
 ## 4. Stock gestionado por talla con restauración automática al cancelar
 
 **Descripción**
+
 El stock no se maneja a nivel de producto sino a nivel de producto + talla, mediante el modelo `StockPorTalla`. Cada combinación producto/talla tiene su propio contador de unidades disponibles. Cuando se confirma una orden, el stock de cada talla se descuenta atómicamente. Si la orden se cancela posteriormente, el stock de cada ítem se restaura automáticamente, también de forma atómica con `select_for_update()` para evitar condiciones de carrera.
 
 **Archivos y líneas de inicio:**
