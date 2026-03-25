@@ -1,4 +1,23 @@
-Este proyecto sigue la guía de estilo **PEP 8** como base, adaptada con convenciones propias del equipo HMA_AS para el desarrollo en Django. A continuación se explica cómo se aplica concretamente en el proyecto.
+Este proyecto sigue **PEP 8** como guía base de estilo. PEP 8 es el estándar oficial de escritura de código Python, definido por los creadores del lenguaje. A continuación se explica qué establece y cómo se aplica concretamente en UNLABELED.
+
+---
+
+## Qué es PEP 8 y cómo lo usamos
+
+PEP 8 define reglas sobre cómo escribir código Python de forma legible y consistente. Las más relevantes para este proyecto son:
+
+| Regla PEP 8 | Cómo la aplicamos |
+|---|---|
+| Indentación de 4 espacios | En todos los archivos `.py` del proyecto |
+| Máximo 79 caracteres por línea | En modelos, vistas, servicios y forms |
+| Clases en `PascalCase` | `Producto`, `OrdenService`, `CartDetailView` |
+| Funciones y variables en `snake_case` | `get_context_data`, `precio_unitario`, `esta_disponible` |
+| Constantes en `UPPER_SNAKE_CASE` | `SESSION_KEY`, `TALLA_ORDEN` |
+| Dos líneas en blanco entre clases | Entre cada clase en `models.py`, `views.py`, etc. |
+| Una línea en blanco entre métodos | Entre métodos dentro de un mismo modelo o vista |
+| Imports ordenados por origen | Primero estándar, luego Django, luego interno |
+
+Si un compañero hace un push que no sigue estas convenciones, se le remite a esta página antes de hacer merge.
 
 ---
 
@@ -95,7 +114,7 @@ class Talla(models.TextChoices):
     XXL = 'XXL', 'Double Extra Large'
 ```
 
-Los modelos definen `__str__`, `Meta` y sus métodos de negocio dentro de la misma clase, en ese orden.
+Los modelos definen `__str__`, `Meta` y sus métodos en ese orden dentro de la clase.
 ```python
 # cart/models.py
 class Carrito(TimestampMixin, models.Model):
@@ -112,7 +131,7 @@ class Carrito(TimestampMixin, models.Model):
     def limpiar(self): ...
 ```
 
-Los `managers` personalizados se declaran explícitamente en el modelo.
+Los managers personalizados se declaran explícitamente en el modelo.
 ```python
 # products/models.py
 class Producto(...):
@@ -125,7 +144,7 @@ class Producto(...):
 
 ## Vistas
 
-Las vistas declaran `template_name` explícitamente y extraen toda la lógica de presentación en `get_context_data`. La lógica de negocio va siempre en `services.py`.
+Las vistas declaran `template_name` explícitamente y extraen la lógica de presentación en `get_context_data`. La lógica de negocio va siempre en `services.py`.
 ```python
 # cart/views.py
 class CartDetailView(TemplateView):
@@ -156,8 +175,8 @@ solo_texto_ciudad_validator = RegexValidator(
 )
 
 class CheckoutForm(forms.Form):
-    ciudad          = forms.CharField(validators=[solo_texto_ciudad_validator])
-    codigo_postal   = forms.CharField(validators=[solo_numeros_validator])
+    ciudad            = forms.CharField(validators=[solo_texto_ciudad_validator])
+    codigo_postal     = forms.CharField(validators=[solo_numeros_validator])
     telefono_contacto = forms.CharField(validators=[solo_numeros_validator])
 ```
 
