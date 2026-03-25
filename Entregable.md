@@ -67,4 +67,4 @@ La aplicación permite a los clientes explorar, buscar, filtrar y comparar prend
 
 ---
 
-## 4. Diagrama de Arquitectura
+## 4. Diagrama de flujo
