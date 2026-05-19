@@ -26,4 +26,4 @@ UNLABELED es una tienda de ropa en línea construida con Django, PostgreSQL y Do
 | [Funcionalidades Interesantes](Funcionalidades-Interesantes) | Las 4 funcionalidades más relevantes y dónde están implementadas |
 | [Pantallazos](Pantallazos) | Capturas de las 3 secciones más importantes de la aplicación |
 | [Weeklies](Weeklies) | Registro semanal del avance del proyecto |
-| [Weeklies](Weeklies) | Diagramas actualizados para la segunda entrega |
+| [Diagramas actualizados](Diagramas-actualizados) | Diagramas actualizados para la segunda entrega |
